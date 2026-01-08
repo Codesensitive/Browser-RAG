@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Intelligent Browser RAG | Local AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <h1>🧠 Browser RAG</h1>
+            <p>100% Local AI via WebGPU & WebLLM</p>
+        </header>
+
+        <main class="content-grid">
+            <!-- Sidebar / Controls -->
+            <aside class="sidebar">
+                <section class="config-section">
+                    <h2>⚙️ Configuration</h2>
+
+                    <div class="control-group">
+                        <label for="model-select">🤖 LLM Model</label>
+                        <select id="model-select">
+                            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (Fast & Accurate)</option>
+                            <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen2.5 0.5B (Lightweight)</option>
+                            <option value="SmolLM2-360M-Instruct-q4f16_1-MLC">SmolLM2 360M (Tiny/Instant)</option>
+                            <option value="Llama-3.1-8B-Instruct-q4f16_1-MLC">Llama 3.1 8B (Most Powerful)</option>
+                            <option value="gemma-2-2b-it-q4f16_1-MLC">Gemma 2 2B (Balanced)</option>
+                            <option value="Phi-3.5-mini-instruct-q4f16_1-MLC">Phi 3.5 Mini (Accurate / 3.8B)</option>
+                        </select>
+                    </div>
+
+                    <div class="status-panel">
+                        <div id="webgpu-status" class="status-badge">Checking WebGPU...</div>
+                        <div id="model-status" class="status-badge">Model not loaded</div>
+                        <div id="db-status" class="status-badge">No document</div>
+                    </div>
+
+                    <button id="load-model-btn" class="primary-btn">🚀 Initialize Local AI</button>
+
+                    <div id="model-progress-container" class="progress-container hidden">
+                        <div id="model-progress-bar" class="progress-bar"></div>
+                        <p id="model-progress-text">Downloading weights...</p>
+                    </div>
+
+                    <div class="sidebar-actions" style="margin-top: 1rem; display: flex; gap: 0.5rem;">
+                        <button id="clear-all-btn" class="secondary-btn" style="flex: 1; padding: 0.75rem;">🗑️ Clear
+                            All</button>
+                    </div>
+                </section>
+
+                <section class="upload-section">
+                    <h2>📄 Documents</h2>
+                    <div class="file-drop-zone" id="drop-zone">
+                        <p>Drop PDF or click to upload</p>
+                        <input type="file" id="file-input" accept=".pdf" multiple class="hidden">
+                    </div>
+                    <div id="document-list" class="document-list">
+                        <!-- Documents will appear here -->
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Chat Interface -->
+            <section class="chat-container">
+                <div id="chat-history" class="chat-history">
+                    <div class="assistant-message">
+                        Hello! Once you initialize the AI and upload a document, I'll be able to answer questions
+                        locally in your browser.
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div id="rag-status" class="rag-status">Ready</div>
+                    <div class="input-wrapper">
+                        <textarea id="user-input" placeholder="Ask a question about your documents..."
+                            disabled></textarea>
+                        <button id="send-btn" disabled>Send</button>
+                        <button id="stop-btn" class="secondary-btn hidden">Stop</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- WebLLM & Transformers.js CDNs -->
+    <script type="module">
+        import * as webllm from "https://esm.run/@mlc-ai/web-llm";
+        import { pipeline } from "https://cdn.jsdelivr.net/npm/@xenova/transformers@2.14.0";
+
+        window.webllm = webllm;
+        window.transformers = { pipeline };
+    </script>
+    <script src="app.js" type="module"></script>
+</body>
+
+</html>
