@@ -8,7 +8,7 @@
 
 A fully browser-based Retrieval-Augmented Generation (RAG) application that processes PDFs and answers questions using local LLMs. **No API keys, no backend servers, no data leaves your device.**
 
-![Browser RAG Screenshot](screenshots/demo.png)
+![Browser RAG Main Interface](screenshots/main_interface.png)
 
 ---
 
@@ -39,7 +39,7 @@ A fully browser-based Retrieval-Augmented Generation (RAG) application that proc
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/Browser-RAG.git
+   git clone https://github.com/Codesensitive/Browser-RAG.git
    cd Browser-RAG
    ```
 
@@ -79,6 +79,33 @@ A fully browser-based Retrieval-Augmented Generation (RAG) application that proc
 
 ## 🏗️ Architecture
 
+### Self-Contained Design
+
+This project is **100% self-contained**. No build step, no `npm install`, no backend server required.
+
+```
+Browser-RAG/
+├── index.html      # Entry point - loads all CDN dependencies
+├── style.css       # Complete styling (no external CSS frameworks)
+├── app.js          # Full RAG logic, embeddings, WebLLM integration
+├── README.md       # This documentation
+├── LICENSE         # MIT License
+└── screenshots/    # Demo images
+```
+
+### External Dependencies (Loaded via CDN)
+
+All dependencies are automatically fetched when the page loads:
+
+| Library | CDN Source | Purpose |
+|---------|------------|---------|
+| **pdf.js** | `cdnjs.cloudflare.com` | PDF text extraction |
+| **WebLLM** | `esm.run/@mlc-ai/web-llm` | In-browser LLM inference |
+| **Transformers.js** | `cdn.jsdelivr.net/@xenova/transformers` | Local text embeddings |
+| **Google Fonts** | `fonts.googleapis.com` | Outfit font family |
+
+### System Architecture
+
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                         Browser (Client)                         │
@@ -88,6 +115,7 @@ A fully browser-based Retrieval-Augmented Generation (RAG) application that proc
 │  │   pdf.js     │    │ Transformers │    │     WebLLM       │   │
 │  │   ────────   │    │     .js      │    │    ────────      │   │
 │  │ PDF → Text   │    │  Embeddings  │    │  LLM Inference   │   │
+│  │   (CDN)      │    │    (CDN)     │    │     (CDN)        │   │
 │  └──────┬───────┘    └──────┬───────┘    └────────┬─────────┘   │
 │         │                   │                      │             │
 │         ▼                   ▼                      ▼             │
@@ -95,17 +123,18 @@ A fully browser-based Retrieval-Augmented Generation (RAG) application that proc
 │  │                    RAG Pipeline (app.js)                    │ │
 │  │  ┌─────────┐   ┌───────────────┐   ┌────────────────────┐  │ │
 │  │  │ Chunker │ → │ Vector Store  │ → │ Context Retrieval  │  │ │
-│  │  └─────────┘   │ (In-Memory)   │   └────────────────────┘  │ │
-│  │                └───────────────┘                            │ │
+│  │  │ (500w)  │   │ (In-Memory)   │   │  (Cosine Sim)      │  │ │
+│  │  └─────────┘   └───────────────┘   └────────────────────┘  │ │
 │  └────────────────────────────────────────────────────────────┘ │
 │                                                                   │
 │  ┌────────────────────────────────────────────────────────────┐ │
-│  │                     Premium UI (HTML/CSS)                   │ │
+│  │                Premium UI (index.html + style.css)          │ │
 │  │  • Glassmorphism Design  • Streaming Chat  • Dark Theme    │ │
 │  └────────────────────────────────────────────────────────────┘ │
 │                                                                   │
 ├─────────────────────────────────────────────────────────────────┤
-│                         WebGPU / GPU                             │
+│                    WebGPU / GPU Acceleration                     │
+│              (Model weights cached in IndexedDB)                 │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -123,28 +152,11 @@ A fully browser-based Retrieval-Augmented Generation (RAG) application that proc
 
 ---
 
-## 📁 Project Structure
+## 📸 Screenshots
 
-```
-Browser-RAG/
-├── index.html      # Main HTML page
-├── style.css       # Premium dark theme CSS
-├── app.js          # RAG logic, WebLLM integration
-├── README.md       # This file
-└── screenshots/    # Demo images
-```
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose |
-|------------|---------|
-| [WebLLM](https://github.com/mlc-ai/web-llm) | In-browser LLM inference via WebGPU |
-| [Transformers.js](https://huggingface.co/docs/transformers.js) | Local text embeddings |
-| [pdf.js](https://mozilla.github.io/pdf.js/) | PDF text extraction |
-| WebGPU | GPU-accelerated computation |
-| IndexedDB | Model weight caching |
+### Main Interface
+![Main Interface](screenshots/main_interface.png)
+*The main application interface with configuration sidebar and chat area.*
 
 ---
 
